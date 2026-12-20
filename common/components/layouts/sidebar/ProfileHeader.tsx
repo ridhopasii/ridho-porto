@@ -52,24 +52,22 @@ const ProfileHeader = ({ expandMenu, imageSize }: ProfileHeaderProps) => {
 
   return (
     <div className="flex w-auto lg:w-full flex-col items-start lg:items-center">
-      {/* Premium Grid Background behind avatar (Desktop only) */}
-      <div className="hidden lg:block absolute top-0 left-0 right-0 h-[100px] bg-[linear-gradient(to_right,#e5e7eb_1px,transparent_1px),linear-gradient(to_bottom,#e5e7eb_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#262626_1px,transparent_1px),linear-gradient(to_bottom,#262626_1px,transparent_1px)] bg-[size:14px_14px] rounded-t-2xl border-b border-neutral-100 dark:border-neutral-900 opacity-60 pointer-events-none" />
       
       {/* Avatar Container with responsive styling */}
-      <div className="relative mt-0 lg:mt-10 flex flex-row lg:flex-col items-center gap-3 lg:gap-0 w-full lg:w-auto">
+      <div className="relative mt-0 lg:mt-2 flex flex-row lg:flex-col items-center gap-3 lg:gap-0 w-full lg:w-auto">
         <Image
           src={avatarUrl}
           width={expandMenu ? 80 : imageSize * 1}
           height={expandMenu ? 80 : imageSize * 1}
           alt={fullName}
-          className="border-2 border-neutral-400 dark:border-neutral-600 lg:border-4 lg:border-white lg:dark:border-neutral-950 shadow-md lg:hover:scale-105 transition-transform duration-300"
+          className="border hairline"
           rounded="rounded-full"
         />
         
         {/* Name and Verification Badge */}
         <div className="flex flex-col items-start lg:items-center lg:mt-3 w-full lg:w-auto">
           <Link href="/" passHref className="hover:opacity-80 transition-opacity">
-            <h2 className="flex items-center gap-1.5 text-base lg:text-lg font-bold text-neutral-900 dark:text-neutral-50 whitespace-nowrap">
+            <h2 className="flex items-center gap-1.5 text-base lg:text-lg font-medium text-neutral-900 dark:text-neutral-50 whitespace-nowrap">
               {fullName}
               <span
                 onClick={(e) => {
@@ -77,10 +75,10 @@ const ProfileHeader = ({ expandMenu, imageSize }: ProfileHeaderProps) => {
                   e.stopPropagation();
                   window.dispatchEvent(new CustomEvent("open-private-hub"));
                 }}
-                className="cursor-pointer transition-transform hover:scale-110 active:scale-95 flex items-center"
+                className="flex cursor-pointer items-center"
                 title="Private Hub"
               >
-                <VerifiedIcon className="text-[#1D9BF0] flex-shrink-0" size={16} />
+                <VerifiedIcon className="shrink-0 text-forest-600 dark:text-forest-400" size={16} />
               </span>
             </h2>
           </Link>
@@ -91,19 +89,10 @@ const ProfileHeader = ({ expandMenu, imageSize }: ProfileHeaderProps) => {
           </div>
         </div>
       </div>
-
-      {/* Ayo Berkolaborasi Status Badge */}
-      <div className="mt-1.5 hidden transition-all duration-300 lg:flex">
-        <div className="flex items-center gap-1.5 overflow-hidden rounded-full border border-primary/40 bg-primary/10 px-2.5 py-1 yellow:border-amber-400/50 yellow:bg-amber-400/15 ramadan:border-amber-500/40 ramadan:bg-amber-500/10 valentine:border-rose-400/40 valentine:bg-rose-400/10">
-          <span className="relative flex h-1.5 w-1.5 shrink-0">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75 yellow:bg-amber-400 ramadan:bg-amber-400 valentine:bg-rose-400"></span>
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary yellow:bg-amber-500 ramadan:bg-amber-500 valentine:bg-rose-500"></span>
-          </span>
-          <div className="relative h-4 overflow-hidden">
-            <span className="block text-[11px] font-semibold tracking-wide text-primary yellow:text-amber-700 ramadan:text-amber-400 valentine:text-rose-600 whitespace-nowrap" style={{ opacity: 1, transform: "none" }}>Ayo Berkolaborasi</span>
-          </div>
-        </div>
-      </div>
+      <p className="mt-3 hidden items-center gap-2 font-mono text-xs text-neutral-500 dark:text-neutral-400 lg:flex">
+        <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-forest-500" />
+        Terbuka untuk kolaborasi
+      </p>
     </div>
   );
 };

@@ -56,18 +56,16 @@ const RecentPosts = async () => {
       <section className="pt-2 space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
-            Recent Posts
-          </h2>
+          <h2 className="font-display text-3xl font-medium tracking-tight text-neutral-900 dark:text-neutral-50">Tulisan terbaru</h2>
           <p className="text-sm text-neutral-500 dark:text-neutral-500 mt-0.5">
-            Thoughts, ideas, and learnings.
+            Catatan proses, produk, dan pelajaran di jalan.
           </p>
         </div>
         <Link
           href="/blog"
           className="flex items-center gap-1 text-sm text-neutral-500 dark:text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors group"
         >
-          View all
+          Semua tulisan
           <HiArrowRight
             size={14}
             className="group-hover:translate-x-0.5 transition-transform"
@@ -80,7 +78,7 @@ const RecentPosts = async () => {
           <Link
             key={article.id}
             href={`/blog/${article.slug}`}
-            className="group flex gap-4 p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 hover:border-neutral-300 dark:hover:border-neutral-700 transition-all duration-300 hover:shadow-sm"
+            className="group flex gap-4 border-b hairline py-4 transition-colors hover:bg-neutral-100/60 dark:hover:bg-neutral-800/60"
           >
             {/* Thumbnail */}
             {article.imageUrl && (
@@ -89,7 +87,7 @@ const RecentPosts = async () => {
                   src={article.imageUrl}
                   alt={article.title}
                   fill
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="object-cover"
                 />
               </div>
             )}
@@ -98,11 +96,11 @@ const RecentPosts = async () => {
             <div className="flex flex-col justify-between flex-1 min-w-0">
               <div className="space-y-1">
                 {article.category && (
-                  <span className="text-[11px] font-medium text-forest-700 dark:text-forest-300 uppercase tracking-wider">
+                  <span className="font-mono text-xs text-forest-700 dark:text-forest-300">
                     {article.category}
                   </span>
                 )}
-                <h3 className="font-semibold text-sm text-neutral-900 dark:text-neutral-100 line-clamp-1 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
+                <h3 className="font-semibold text-sm text-neutral-900 dark:text-neutral-100 line-clamp-1 group-hover:text-forest-700 dark:group-hover:text-forest-300 transition-colors">
                   {article.title}
                 </h3>
                 {article.excerpt && (

@@ -33,10 +33,10 @@ const MenuItem = ({
 
   // Premium active styling matching reference screenshot: rounded-2xl with clean border outline
   const activeClasses = clsx(
-    "flex items-center gap-3 py-2.5 px-4 rounded-2xl text-sm font-semibold transition-all duration-200 group w-full",
+    "flex h-9 items-center gap-3 rounded-lg px-3 text-sm transition-colors group w-full",
     isActiveRoute
-      ? "border border-forest-900/20 dark:border-white/15 text-forest-900 dark:text-forest-50 bg-forest-50 dark:bg-forest-900/60 shadow-sm"
-      : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200 hover:bg-neutral-100/60 dark:hover:bg-neutral-900/40"
+      ? "bg-neutral-100 font-medium text-neutral-900 dark:bg-neutral-800 dark:text-neutral-50"
+      : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
   );
 
   const handleClick = () => {
@@ -69,8 +69,8 @@ const MenuItem = ({
       >
         <div
           className={clsx(
-            "transition-transform duration-300 group-hover:-rotate-12",
-            isActiveRoute && "scale-110 text-neutral-950 dark:text-neutral-50"
+            "flex h-5 w-5 shrink-0 items-center justify-center text-neutral-500 dark:text-neutral-400",
+            isActiveRoute && "text-forest-700 dark:text-forest-300"
           )}
         >
           {icon}

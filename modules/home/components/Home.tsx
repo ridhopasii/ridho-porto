@@ -21,7 +21,7 @@ const SectionSkeleton = () => (
       {[1, 2, 3, 4].map((i) => (
         <div
           key={i}
-          className="h-56 rounded-3xl bg-neutral-100 dark:bg-neutral-800"
+          className="h-56 rounded-2xl bg-neutral-100 dark:bg-neutral-800"
         />
       ))}
     </div>
@@ -38,7 +38,7 @@ interface HomeProps {
    testimoni (bila ada data asli) -> tulisan terbaru -> CTA visi. */
 const Home = ({ content }: HomeProps) => {
   return (
-    <div className="space-y-16 pb-24 md:pb-12">
+    <div className="space-y-20 pb-24 md:pb-16">
       <HeroSection content={content} />
 
       <StatsBand />
@@ -59,7 +59,7 @@ const Home = ({ content }: HomeProps) => {
               {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
                 <div
                   key={i}
-                  className="h-10 w-24 rounded-full bg-neutral-100 dark:bg-neutral-800"
+                  className="h-10 w-24 rounded-lg bg-neutral-100 dark:bg-neutral-800"
                 />
               ))}
             </div>

@@ -9,7 +9,7 @@
     },
     "skills": {
       "title": "Keahlian",
-      "sub_title": "Kapasitas & Teknologi Andalan."
+      "sub_title": "Alat yang dipakai membangun produk dan konten di atas."
     },
     "bento": {
       "title": "Bagian Unggulan",
@@ -19,11 +19,11 @@
     "no_data": "Data tidak tersedia.",
     "services": {
       "title": "Layanan",
-      "sub_title": "Solusi digital untuk mendukung kesuksesan bisnis Anda.",
+      "sub_title": "Website, video travel, logo, dan konten untuk UMKM, travel, dan kampus.",
       "cta": {
-        "title": "Ada proyek dalam pikiran?",
-        "sub_title": "Mari diskusikan proyek impian Anda dan ubah menjadi kenyataan.",
-        "button": "Hubungi Saya"
+        "title": "Punya proyek untuk MitraLabs?",
+        "sub_title": "Ceritakan kebutuhanmu. Saya balas dengan langkah dan perkiraan biaya yang jelas.",
+        "button": "Hubungi saya"
       }
     }
   },
@@ -241,7 +241,7 @@
   },
   "Footer": {
     "hire": "Rekrut saya.",
-    "copyright_1": "HAK CIPTA © ",
+    "copyright_1": "Hak cipta © ",
     "copyright_2": "Ridho Robbi Pasi. Seluruh hak cipta dilindungi undang-undang."
   },
   "LocaleSwitcher": {

@@ -4,7 +4,6 @@ import { useTranslations } from "next-intl";
 import { TbPinnedFilled as PinIcon } from "react-icons/tb";
 
 import Image from "@/common/components/elements/Image";
-import SpotlightCard from "@/common/components/elements/SpotlightCard";
 import { ProjectItem } from "@/common/types/projects";
 import { STACKS } from "@/common/constants/stacks";
 
@@ -23,9 +22,9 @@ const ProjectCard = ({
 
   return (
     <Link href={`/projects/${slug}`}>
-      <SpotlightCard className="group relative cursor-pointer">
+      <article className="card-lift group relative cursor-pointer overflow-hidden rounded-2xl border hairline bg-[#fdfbf7] dark:bg-neutral-900">
         {is_featured && (
-          <div className="absolute right-0 top-0 z-10 flex items-center gap-x-1 rounded-bl-lg rounded-tr-lg bg-primary px-2 py-1 text-sm font-medium text-neutral-900">
+          <div className="absolute right-3 top-3 z-10 flex items-center gap-x-1 rounded-md bg-neutral-900/85 px-2 py-1 font-mono text-xs text-white">
             <PinIcon size={15} />
             <span>Featured</span>
           </div>
@@ -37,24 +36,18 @@ const ProjectCard = ({
               alt={title}
               width={450}
               height={200}
-              className="h-[200px] w-full rounded-t-xl object-cover"
+              className="h-[200px] w-full object-cover"
             />
           ) : (
-            <div className="relative h-[200px] w-full overflow-hidden rounded-t-xl bg-gradient-to-br from-forest-700 via-forest-900 to-forest-950">
-              <div aria-hidden className="bg-dots-light absolute inset-0 opacity-50" />
-              <div aria-hidden className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-primary-400/30 blur-3xl" />
-              <span aria-hidden className="font-display absolute bottom-2 right-4 text-6xl font-bold italic text-white/15">
+            <div className="relative h-[200px] w-full overflow-hidden bg-forest-900">
+              <span aria-hidden className="font-display absolute bottom-3 right-5 text-6xl font-medium text-white/20">
                 {title.slice(0, 2).toUpperCase()}
               </span>
             </div>
           )}
-          <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-1 rounded-t-xl bg-black text-sm font-medium text-neutral-50 opacity-0 transition-opacity duration-300 group-hover:opacity-80">
-            <span>{t("view_project")}</span>
-            <ViewIcon size={20} />
-          </div>
         </div>
-        <div className="space-y-2 p-5">
-          <h3 className="cursor-pointer font-bold tracking-tight text-neutral-800 transition-all duration-300 group-hover:text-forest-700 dark:text-neutral-100 dark:group-hover:text-forest-300">
+        <div className="space-y-2 p-6">
+          <h3 className="font-medium tracking-tight text-neutral-900 transition-colors group-hover:text-forest-700 dark:text-neutral-50 dark:group-hover:text-forest-300">
             {title}
           </h3>
           <p className="text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
@@ -73,7 +66,7 @@ const ProjectCard = ({
             })}
           </div>
         </div>
-      </SpotlightCard>
+      </article>
     </Link>
   );
 };

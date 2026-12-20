@@ -1,4 +1,3 @@
-import { BiCodeAlt as SkillsIcon } from "react-icons/bi";
 import { getTranslations } from "next-intl/server";
 
 import { CURATED_SKILLS } from "@/common/constants/curated";
@@ -32,13 +31,10 @@ const HomeSkills = async () => {
   return (
     <section className="space-y-4">
       <div>
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-forest-900 text-primary-300 dark:bg-forest-800"><SkillsIcon size={20} /></span>
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50 sm:text-3xl">
-            {t("skills.title")}
-          </h2>
-        </div>
-        <p className="text-sm text-neutral-500 dark:text-neutral-500 mt-0.5">
+        <h2 className="font-display text-3xl font-medium tracking-tight text-neutral-900 dark:text-neutral-50">
+          {t("skills.title")}
+        </h2>
+        <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
           {t("skills.sub_title")}
         </p>
       </div>

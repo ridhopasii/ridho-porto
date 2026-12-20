@@ -38,7 +38,7 @@ const Profile = () => {
   return (
     <div
       className={clsx(
-        "fixed z-20 w-full bg-neutral-50 shadow-sm dark:border-b dark:border-neutral-800 dark:bg-neutral-900 lg:relative lg:border-none lg:!bg-transparent lg:p-0 xl:shadow-none",
+        "fixed z-20 w-full border-b hairline bg-[#f7f4ee] dark:bg-[#161513] lg:relative lg:border-none lg:!bg-transparent lg:p-0",
       )}
     >
       <div className="p-5 lg:p-0">
@@ -58,7 +58,7 @@ const Profile = () => {
       </div>
 
       {isMobile && (
-        <div className="border-t border-neutral-200 dark:border-neutral-800 bg-white/50 dark:bg-neutral-900/50 backdrop-blur-sm overflow-x-auto scrollbar-hide">
+        <div className="overflow-x-auto border-t hairline scrollbar-hide">
           <div className="max-w-7xl mx-auto">
             <ul className="flex items-center whitespace-nowrap px-4 py-2 md:py-3 gap-6 md:gap-10 justify-start md:justify-center">
               {filteredMenu.map((item, index) => {
@@ -71,10 +71,10 @@ const Profile = () => {
                     <Link
                       href={item.href}
                       className={clsx(
-                        "text-[11px] md:text-xs font-bold uppercase tracking-[0.15em] transition-all flex items-center gap-2",
+                        "flex items-center gap-2 text-sm transition-colors",
                         isActive
                           ? "text-forest-700 dark:text-forest-300"
-                          : "text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400"
+                          : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
                       )}
                     >
                       {item.icon}

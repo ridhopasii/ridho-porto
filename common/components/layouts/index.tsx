@@ -41,17 +41,10 @@ const Layouts = ({ children }: LayoutsProps) => {
   return (
     <LazyMotion features={domMax}>
       <div className="relative mx-auto max-w-7xl lg:px-12">
-        {/* Ambient brand backdrop: emerald + emas, sangat halus */}
-        <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-          <div className="absolute -top-40 right-[-10%] h-[480px] w-[480px] rounded-full bg-forest-400/15 blur-3xl dark:bg-forest-500/15" />
-          <div className="absolute bottom-[-20%] left-[-8%] h-[420px] w-[420px] rounded-full bg-primary-300/20 blur-3xl dark:bg-primary-500/10" />
-          <div className="bg-grid-brand absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_70%_50%_at_50%_0%,black,transparent)]" />
-        </div>
         <div className="mx-auto flex flex-col lg:flex-row lg:gap-8 lg:py-8">
           <Sidebar />
-          <main className="relative w-full max-w-[854px] transition-all duration-300 lg:w-4/5">
-            {/* Elegant glass container for the main content */}
-            <div className="min-h-screen w-full rounded-[2rem] border border-forest-900/10 bg-white/60 p-4 shadow-[0_30px_80px_-40px_rgb(7_35_26/0.35)] backdrop-blur-xl dark:border-white/10 dark:bg-neutral-900/50 md:p-8">
+          <main className="relative w-full max-w-[880px] lg:w-4/5">
+            <div className="min-h-screen w-full p-4 pt-24 md:p-8 lg:border-l hairline lg:pt-8">
               {children}
             </div>
           </main>

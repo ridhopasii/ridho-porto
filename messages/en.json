@@ -9,7 +9,7 @@
     },
     "skills": {
       "title": "Skills",
-      "sub_title": "Tech Arsenal & Capabilities."
+      "sub_title": "Tools used to build the products and content above."
     },
     "bento": {
       "title": "Featured Sections",
@@ -19,11 +19,11 @@
     "no_data": "No data available.",
     "services": {
       "title": "Services",
-      "sub_title": "Digital solutions to power your business success.",
+      "sub_title": "Websites, travel video, logos, and content for small businesses, travel, and campuses.",
       "cta": {
-        "title": "Have a project in mind?",
-        "sub_title": "Let's discuss your dream project and turn it into reality.",
-        "button": "Contact Me"
+        "title": "Have a project for MitraLabs?",
+        "sub_title": "Tell me what you need. I will reply with clear next steps and a cost estimate.",
+        "button": "Contact me"
       }
     }
   },
