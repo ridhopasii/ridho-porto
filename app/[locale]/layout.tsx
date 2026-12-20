@@ -14,9 +14,14 @@ import ThemeProviderContext from "@/common/stores/theme";
 import NextAuthProvider from "@/common/providers/NextAuthProvider";
 import { METADATA } from "@/common/constants/metadata";
 import { getSiteSettings, readSetting } from "@/common/libs/site-settings";
-import { plusJakartaSans } from "@/common/styles/fonts";
+import { plusJakartaSans, fraunces } from "@/common/styles/fonts";
 import SkeletonThemeProvider from "@/common/providers/SkeletonThemeProvider";
 import { routing } from "@/i18n/routing";
+
+// Seluruh halaman bergantung locale + data Supabase. Prerender statis gagal
+// di worker build ("Couldn't find next-intl config file"), jadi render
+// dinamis seperti perilaku production sebelumnya.
+export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -84,8 +89,8 @@ export const viewport: Viewport = {
   // Extend content under iOS/Android notches; pair with safe-area utilities
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
-    { media: "(prefers-color-scheme: dark)", color: "#121212" },
+    { media: "(prefers-color-scheme: light)", color: "#faf6ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a100d" },
   ],
 };
 
@@ -116,7 +121,7 @@ const RootLayout = async ({
           data-website-id="91c868c5-2a89-4a1d-b292-56c40ea30137"
         />
       </head>
-      <body className={`${plusJakartaSans.className} bg-light text-neutral-800 transition-colors duration-300 dark:bg-dark dark:text-neutral-200`}>
+      <body className={`${plusJakartaSans.variable} ${fraunces.variable} ${plusJakartaSans.className} bg-light text-neutral-800 transition-colors duration-300 dark:bg-dark dark:text-neutral-200`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -128,15 +133,15 @@ const RootLayout = async ({
                   "name": METADATA.creator,
                   "url": "https://www.ridhorobbipasi.my.id",
                   "image": METADATA.profile,
-                  "jobTitle": "Software Engineer",
+                  "jobTitle": "Pendiri MitraLabs & Mahasiswa Teknik Informatika USU",
                   "alumniOf": {
                     "@type": "EducationalOrganization",
                     "name": "Universitas Sumatera Utara (USU)"
                   },
                   "sameAs": [
-                    "https://github.com/ridhorobbipasi",
-                    "https://www.linkedin.com/in/ridhorobbipasi",
-                    "https://www.instagram.com/ridhorobbipasi"
+                    "https://github.com/ridhopasii",
+                    "https://id.linkedin.com/in/ridhopasii",
+                    "https://www.instagram.com/ridhopasii"
                   ]
                 },
                 {
@@ -191,7 +196,7 @@ const RootLayout = async ({
         />
         <Toaster position="top-center" />
         <NextTopLoader
-          color="#fbe400"
+          color="#0f5c44"
           initialPosition={0.08}
           crawlSpeed={200}
           height={3}
@@ -199,7 +204,7 @@ const RootLayout = async ({
           showSpinner={false}
           easing="ease"
           speed={200}
-          shadow="0 0 10px #fbe400,0 0 5px #ffffb8"
+          shadow="0 0 10px #0f5c44,0 0 5px #d9a441"
         />
         <NextIntlClientProvider messages={messages} locale={locale}>
           <NextAuthProvider>

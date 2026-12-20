@@ -1,9 +1,9 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Portfolio OG Image";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+// alt/size/contentType hanya valid di file opengraph-image, bukan route
+// handler — mengekspornya membuat type-check build Next 16 gagal.
+const size = { width: 1200, height: 630 };
 
 export async function GET() {
   const domain = process.env.DOMAIN || "";
@@ -11,7 +11,7 @@ export async function GET() {
 
   // Fetch profile data
   let fullName = siteName;
-  let title = "Fullstack Developer";
+  let title = "Mahasiswa Teknik Informatika USU";
   let avatarUrl = domain ? `${domain}/profile.webp` : null;
 
   try {
@@ -125,7 +125,7 @@ export async function GET() {
                 }}
               />
               <span style={{ color: "#a78bfa", fontSize: 14, fontWeight: 600 }}>
-                Open to Work
+                Terbuka untuk proyek freelance
               </span>
             </div>
 

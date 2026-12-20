@@ -6,7 +6,10 @@ import { checkAdminAuth } from "@/common/libs/adminAuth";
 export async function GET(req: NextRequest) {
   const { data, error } = await supabaseServer.from("Article").select("*").order("createdAt", { ascending: false });
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  return NextResponse.json(data);
+  const rows = data || [];
+  if (await checkAdminAuth()) return NextResponse.json(rows);
+  // Draft belum terbit tidak boleh bocor ke publik.
+  return NextResponse.json(rows.filter((row: any) => row.published !== false));
 }
 
 export async function POST(req: NextRequest) {

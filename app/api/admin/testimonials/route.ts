@@ -2,6 +2,7 @@ export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseServer } from "@/common/libs/supabase-server";
 import { checkAdminAuth } from "@/common/libs/adminAuth";
+import { containsTemplateMarker } from "@/common/constants/curated";
 
 // Kolom rating bertipe int (default 5); input form berupa string → amankan ke 1..5.
 const clampRating = (value: unknown): number => {
@@ -13,7 +14,9 @@ const clampRating = (value: unknown): number => {
 export async function GET(req: NextRequest) {
   const { data, error } = await supabaseServer.from("Testimonial").select("*").order("id", { ascending: false });
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  return NextResponse.json(data);
+  const rows = data || [];
+  if (await checkAdminAuth()) return NextResponse.json(rows);
+  return NextResponse.json(rows.filter((row: any) => !containsTemplateMarker(row)));
 }
 
 export async function POST(req: NextRequest) {

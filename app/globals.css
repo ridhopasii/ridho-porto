@@ -140,3 +140,70 @@
   }
 }
 
+
+/* ===== Rebuild visual 2026-12: emerald Dairi + emas kuningan ===== */
+@layer base {
+  ::selection {
+    background: #0f5c44;
+    color: #faf6ee;
+  }
+  .dark ::selection {
+    background: #d9a441;
+    color: #04120c;
+  }
+}
+
+@layer utilities {
+  /* Teks gradien brand: emerald -> emas */
+  .text-brand-gradient {
+    background: linear-gradient(100deg, #0f5c44 10%, #14755a 45%, #c2921f 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .dark .text-brand-gradient {
+    background: linear-gradient(100deg, #93d3bc 0%, #4db394 40%, #e7c46a 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Pola grid halus untuk latar hero/kartu */
+  .bg-grid-brand {
+    background-image:
+      linear-gradient(to right, rgb(15 92 68 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(15 92 68 / 0.07) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .dark .bg-grid-brand {
+    background-image:
+      linear-gradient(to right, rgb(147 211 188 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(147 211 188 / 0.06) 1px, transparent 1px);
+  }
+
+  /* Pola titik untuk panel karya */
+  .bg-dots-light {
+    background-image: radial-gradient(rgb(255 255 255 / 0.22) 1.2px, transparent 1.2px);
+    background-size: 16px 16px;
+  }
+
+  /* Garis lengkung emas khas Video Travel Sumatera */
+  .arc-gold {
+    background: linear-gradient(90deg, transparent, #d9a441, transparent);
+    height: 2px;
+    border-radius: 9999px;
+  }
+
+  /* Kartu premium: angkat + bayangan emerald saat hover */
+  .card-lift {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 24px 44px -22px rgb(7 35 26 / 0.38);
+  }
+  .dark .card-lift:hover {
+    box-shadow: 0 24px 44px -20px rgb(0 0 0 / 0.75);
+  }
+}

@@ -1,11 +1,11 @@
 {
   "HomePage": {
     "intro": "Hi, I'm Ridho Robbi Pasi",
-    "location": "Based in Jambi, Indonesia 🇮🇩",
+    "location": "Based in Medan, North Sumatra, Indonesia 🇮🇩",
     "location_type": "Onsite",
     "resume": {
-      "paragraph_1": "An Informatics Engineering student at USU focused on building functional and clean web products.",
-      "paragraph_2": "I love tinkering with Next.js, UI/UX, and things that make users feel at home."
+      "paragraph_1": "Founder of MitraLabs and Informatics Engineering student at Universitas Sumatera Utara building digital products and commercial video content — from the KampusKITA campus marketplace to travel ads for the Malaysian market.",
+      "paragraph_2": "From Dairi with an Islamic boarding-school background, I run MitraLabs (mitralabs.id) while laying the foundation for Mafaza Group. Open to freelance web, video, and design projects."
     },
     "skills": {
       "title": "Skills",
@@ -31,8 +31,8 @@
     "title": "About",
     "description": "A brief introduction to who I am.",
     "resume": {
-      "paragraph_1": "An Informatics Engineering student at USU focused on building functional and clean web products.",
-      "paragraph_2": "I love tinkering with Next.js, UI/UX, and things that make users feel at home. My focus is on building efficient, production-ready applications that solve real business problems.",
+      "paragraph_1": "Founder of MitraLabs and Informatics Engineering student at Universitas Sumatera Utara building digital products and commercial video content — from the KampusKITA campus marketplace to travel ads for the Malaysian market.",
+      "paragraph_2": "From Dairi with an Islamic boarding-school background, I run MitraLabs (mitralabs.id) while laying the foundation for Mafaza Group. Open to freelance web, video, and design projects.",
       "paragraph_3": "Whether it is digitalizing manual workflows like attendance tracking or creating seamless corporate landing pages, I build with impact in mind.",
       "paragraph_4": "Best regards,"
     },

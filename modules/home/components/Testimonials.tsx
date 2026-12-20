@@ -3,6 +3,7 @@ import { TbQuote } from "react-icons/tb";
 import SectionHeading from "@/common/components/elements/SectionHeading";
 import SectionSubHeading from "@/common/components/elements/SectionSubHeading";
 import { supabaseServer } from "@/common/libs/supabase-server";
+import { containsTemplateMarker } from "@/common/constants/curated";
 
 const clampRating = (value: unknown): number => {
   const n = Math.round(Number(value));
@@ -19,7 +20,7 @@ const Testimonials = async () => {
   // Hormati flag showOnHome; perlakukan nilai kosong/undefined sebagai tampil
   // (aman bila kolom belum dimigrasikan). Tampilkan maksimal 6.
   const testimonials = (data || [])
-    .filter((item) => item.showOnHome !== false)
+    .filter((item) => item.showOnHome !== false && !containsTemplateMarker(item))
     .slice(0, 6);
 
   // Jangan render section kosong.

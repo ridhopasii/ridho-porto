@@ -33,7 +33,7 @@ export default function SkillsMarquee({ skills }: SkillsMarqueeProps) {
     <div
       key={`${skill.id}-${idx}`}
       title={skill.name}
-      className="flex items-center gap-2 px-4 py-2 mx-2 rounded-full border border-neutral-200 dark:border-neutral-800 bg-white/50 dark:bg-neutral-900/50 backdrop-blur-sm hover:border-neutral-300 dark:hover:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all duration-200 cursor-default shadow-sm select-none"
+      className="flex items-center gap-2 px-4 py-2.5 mx-1.5 rounded-full border border-forest-900/10 dark:border-white/10 bg-white/70 dark:bg-neutral-900/60 backdrop-blur-sm hover:border-primary-400 hover:bg-primary-50 dark:hover:bg-neutral-800 transition-all duration-200 cursor-default shadow-sm select-none"
     >
       <span className="w-4 h-4 flex items-center justify-center text-neutral-600 dark:text-neutral-400">
         <DynamicIcon name={skill.icon} />
@@ -44,28 +44,19 @@ export default function SkillsMarquee({ skills }: SkillsMarqueeProps) {
     </div>
   );
 
+  const rows = [row1, row2, row3];
   return (
-    <div className="relative w-full py-2 space-y-4">
-      {/* Row 1: Manual Swipe */}
-      <div className="w-full overflow-x-auto pb-1 cursor-grab active:cursor-grabbing scrollbar-hide">
-        <div className="flex py-0.5 min-w-max pr-4">
-          {row1.map((skill, idx) => renderSkillCard(skill, idx))}
+    <div className="group relative w-full space-y-3 overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+      {rows.map((row, r) => (
+        <div key={r} className="flex w-max animate-marquee group-hover:[animation-play-state:paused]"
+          style={{ animationDirection: r % 2 ? "reverse" : "normal", animationDuration: `${30 + r * 6}s` }}>
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex shrink-0" aria-hidden={dup === 1}>
+              {[...row, ...row, ...row].map((skill, idx) => renderSkillCard(skill, idx + dup * 100))}
+            </div>
+          ))}
         </div>
-      </div>
-
-      {/* Row 2: Manual Swipe */}
-      <div className="w-full overflow-x-auto pb-1 cursor-grab active:cursor-grabbing scrollbar-hide">
-        <div className="flex py-0.5 min-w-max pr-4">
-          {row2.map((skill, idx) => renderSkillCard(skill, idx))}
-        </div>
-      </div>
-
-      {/* Row 3: Manual Swipe */}
-      <div className="w-full overflow-x-auto pb-1 cursor-grab active:cursor-grabbing scrollbar-hide">
-        <div className="flex py-0.5 min-w-max pr-4">
-          {row3.map((skill, idx) => renderSkillCard(skill, idx))}
-        </div>
-      </div>
+      ))}
     </div>
   );
 }

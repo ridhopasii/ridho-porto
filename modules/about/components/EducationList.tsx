@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import SectionHeading from "@/common/components/elements/SectionHeading";
 import SectionSubHeading from "@/common/components/elements/SectionSubHeading";
 import { PageContentMap, readPageContent } from "@/common/libs/page-content";
-import { supabaseServer } from "@/common/libs/supabase-server";
+import { CURATED_EDUCATION } from "@/common/constants/curated";
 
 import EducationCard from "./EducationCard";
 
@@ -15,13 +15,9 @@ interface EducationListProps {
 const EducationList = async ({ content }: EducationListProps) => {
   const t = await getTranslations("AboutPage.education");
 
-  const { data: educations } = await supabaseServer
-    .from("Education")
-    .select("*")
-    .eq("showOnHome", true)
-    .order("start_year", { ascending: false });
-
-  const filteredEducations = educations || [];
+  // Timeline pendidikan di Supabase bergeser ±4 tahun (sisa template),
+  // jadi daftar publik memakai data terkurasi.
+  const filteredEducations = CURATED_EDUCATION;
   const title = readPageContent(content, "education.title", t("title"));
   const subTitle = readPageContent(
     content,
@@ -42,13 +38,7 @@ const EducationList = async ({ content }: EducationListProps) => {
       {filteredEducations.length > 0 ? (
         <div className="grid grid-cols-1 gap-4">
           {filteredEducations.map((item, index) => (
-            <EducationCard
-              key={index}
-              {...item}
-              school={item.institution}
-              logo={item.logoUrl}
-              GPA={item.gpa}
-            />
+<EducationCard key={index} {...item} />
           ))}
         </div>
       ) : (

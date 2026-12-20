@@ -12,19 +12,17 @@ export const UMAMI_ACCOUNT = {
     unit: "month",
     timezone: "Asia/Jakarta",
   },
-  is_active: true,
+  is_active: Boolean(process.env.UMAMI_API_KEY),
   websites: [
     {
-      domain: "satriabahari.my.id",
+      domain: "ridhorobbipasi.my.id",
       website_id: process.env.UMAMI_WEBSITE_ID_MYID,
-      umami_url:
-        "https://cloud.umami.is/share/YBbXz2wWG0lCgSLt/www.satriabahari.my.id",
+      umami_url: "",
     },
     {
-      domain: "satriabahari.site",
+      domain: "www.ridhorobbipasi.my.id",
       website_id: process.env.UMAMI_WEBSITE_ID_SITE,
-      umami_url:
-        "https://us.umami.is/share/wg6XA2bPFWg8Qc7r/www.satriabahari.site",
+      umami_url: "",
     },
   ],
 };

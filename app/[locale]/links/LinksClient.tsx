@@ -193,7 +193,7 @@ export default function LinksClient({ profile, links, locale }: LinksClientProps
                 width={112}
                 height={112}
                 className="rounded-full object-cover"
-                src={profile.avatarUrl || "/images/signature.webp"}
+                src={profile.avatarUrl || "/profile.webp"}
               />
             </motion.div>
 
@@ -227,17 +227,17 @@ export default function LinksClient({ profile, links, locale }: LinksClientProps
               },
               {
                 icon: <SiLinkedin size={20} />,
-                href: "https://www.linkedin.com/in/ridho-robbi-pasi-3686882aa/",
+                href: "https://id.linkedin.com/in/ridhopasii",
                 label: "LinkedIn"
               },
               {
                 icon: <SiInstagram size={20} />,
-                href: "https://www.instagram.com/ridhorobbipasi/",
+                href: "https://www.instagram.com/ridhopasii/",
                 label: "Instagram"
               },
               {
                 icon: <SiTiktok size={20} />,
-                href: "https://www.tiktok.com/@ridhorobbipasi",
+                href: "https://www.tiktok.com/@ridhopasii",
                 label: "TikTok"
               },
               ...(profile.whatsappUrl

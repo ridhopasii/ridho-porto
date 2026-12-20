@@ -25,7 +25,7 @@ const CodingActive = () => {
     null,
   );
 
-  const { is_active } = WAKATIME_ACCOUNT;
+  const { is_active, username } = WAKATIME_ACCOUNT;
 
   const t = useTranslations("DashboardPage");
 
@@ -65,7 +65,7 @@ const CodingActive = () => {
       <SectionSubHeading>
         {t("wakatime.sub_title")}
         <Link
-          href="https://wakatime.com/@satriabahari"
+          href={`https://wakatime.com/@${username}`}
           target="_blank"
           className="text-sm text-neutral-600 hover:text-neutral-800 dark:text-neutral-500 dark:hover:text-neutral-400"
         >

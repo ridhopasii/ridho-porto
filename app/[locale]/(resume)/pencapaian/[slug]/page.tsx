@@ -6,14 +6,14 @@ import { Metadata } from "next";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const { data } = await supabaseServer.from("Award").select("title").eq("slug", slug).single();
+  const { data } = await supabaseServer.from("Award").select("title").eq("slug", slug).maybeSingle();
   if (!data) return { title: "Achievement Not Found" };
   return { title: `${data.title} | Resume` };
 }
 
 export default async function AchievementSlugPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const { data: item } = await supabaseServer.from("Award").select("*").eq("slug", slug).single();
+  const { data: item } = await supabaseServer.from("Award").select("*").eq("slug", slug).maybeSingle();
 
   if (!item) {
     notFound();
@@ -44,7 +44,7 @@ export default async function AchievementSlugPage({ params }: { params: Promise<
     type: item.category || "Penghargaan",
     category: item.category || "Penghargaan",
     url_credential: item.certificateUrl || item.proofUrl || "",
-    issue_date: item.createdAt || item.date || new Date().toISOString(),
+    issue_date: item.date && !String(item.date).startsWith("2023-01-01") ? item.date : "",
     image: item.certificateUrl || (parsedImages.length > 0 ? parsedImages[0] : "/images/achievements/placeholder.webp"),
     images: parsedImages,
     description: item.description || "",

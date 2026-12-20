@@ -88,7 +88,7 @@ export default function EducationFormModal({ education, onClose, onSuccess }: Ed
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <Field label="Institution" required>
-            <input required value={formData.institution} onChange={e => set("institution", e.target.value)} className={inputCls} placeholder="e.g. Universitas Jambi" />
+            <input required value={formData.institution} onChange={e => set("institution", e.target.value)} className={inputCls} placeholder="e.g. Universitas Sumatera Utara" />
           </Field>
           <Field label="Major" required>
             <input required value={formData.major} onChange={e => set("major", e.target.value)} className={inputCls} placeholder="e.g. Information Systems" />
@@ -97,7 +97,7 @@ export default function EducationFormModal({ education, onClose, onSuccess }: Ed
             <input required value={formData.degree} onChange={e => set("degree", e.target.value)} className={inputCls} placeholder="e.g. Bachelor's degree" />
           </Field>
           <Field label="Location">
-            <input value={formData.location} onChange={e => set("location", e.target.value)} className={inputCls} placeholder="e.g. Jambi, Indonesia" />
+            <input value={formData.location} onChange={e => set("location", e.target.value)} className={inputCls} placeholder="e.g. Medan, Indonesia" />
           </Field>
           <Field label="Start Year" required>
             <input type="number" required value={formData.start_year} onChange={e => set("start_year", Number(e.target.value))} className={inputCls} />

@@ -12,7 +12,15 @@ export async function GET() {
   try {
     const { data, error } = await supabase.from("SiteSettings").select("*");
     if (error) throw error;
-    return NextResponse.json(data || []);
+    const rows = data || [];
+    if (await checkAdminAuth()) return NextResponse.json(rows);
+    // Publik hanya boleh melihat setting tampilan. Sebelumnya endpoint ini
+    // mengembalikan SEMUA setting termasuk hash password admin dan nomor
+    // WhatsApp pribadi ke siapa pun tanpa login.
+    const sensitive = /password|secret|token|whatsapp|phone|api[_-]?key/i;
+    return NextResponse.json(
+      rows.filter((row: any) => row?.key && !sensitive.test(row.key)),
+    );
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }

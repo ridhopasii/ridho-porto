@@ -31,20 +31,30 @@ const ProjectCard = ({
           </div>
         )}
         <div className="relative">
-          <Image
-            src={image}
-            alt={title}
-            width={450}
-            height={200}
-            className="h-[200px] w-full rounded-t-xl object-cover"
-          />
+          {image && !image.includes("placeholder") ? (
+            <Image
+              src={image}
+              alt={title}
+              width={450}
+              height={200}
+              className="h-[200px] w-full rounded-t-xl object-cover"
+            />
+          ) : (
+            <div className="relative h-[200px] w-full overflow-hidden rounded-t-xl bg-gradient-to-br from-forest-700 via-forest-900 to-forest-950">
+              <div aria-hidden className="bg-dots-light absolute inset-0 opacity-50" />
+              <div aria-hidden className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-primary-400/30 blur-3xl" />
+              <span aria-hidden className="font-display absolute bottom-2 right-4 text-6xl font-bold italic text-white/15">
+                {title.slice(0, 2).toUpperCase()}
+              </span>
+            </div>
+          )}
           <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-1 rounded-t-xl bg-black text-sm font-medium text-neutral-50 opacity-0 transition-opacity duration-300 group-hover:opacity-80">
             <span>{t("view_project")}</span>
             <ViewIcon size={20} />
           </div>
         </div>
         <div className="space-y-2 p-5">
-          <h3 className="cursor-pointer text-neutral-700 transition-all duration-300 group-hover:text-primary dark:text-neutral-300">
+          <h3 className="cursor-pointer font-bold tracking-tight text-neutral-800 transition-all duration-300 group-hover:text-forest-700 dark:text-neutral-100 dark:group-hover:text-forest-300">
             {title}
           </h3>
           <p className="text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">

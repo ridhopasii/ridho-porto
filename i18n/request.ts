@@ -38,7 +38,10 @@ export default getRequestConfig(async ({ requestLocale }) => {
       .eq("locale", locale);
 
     if (pageContents && pageContents.length > 0) {
+      const stale = /jambi|parto|himasi|bangkit|amanah|software engineer yang berfokus|system architect|open to work/i;
       pageContents.forEach((item) => {
+        // Nilai sisa template di PageContent tidak boleh menimpa messages/.
+        if (!item?.value || stale.test(item.value)) return;
         // Construct the path, e.g., "HomePage.intro" or "AboutPage.resume.paragraph_1"
         // In the DB, page might be 'home' -> we map it to 'HomePage'
         // If they enter 'HomePage' directly, we use it.

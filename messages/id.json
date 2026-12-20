@@ -1,11 +1,11 @@
 {
   "HomePage": {
     "intro": "Halo, saya Ridho Robbi Pasi",
-    "location": "Berdomisili di Jambi, Indonesia 🇮🇩",
+    "location": "Berdomisili di Medan, Sumatera Utara, Indonesia 🇮🇩",
     "location_type": "Onsite",
     "resume": {
-      "paragraph_1": "Mahasiswa Teknik Informatika USU yang fokus membangun produk web yang fungsional dan bersih.",
-      "paragraph_2": "Suka ngulik Next.js, UI/UX, dan hal-hal yang bikin pengguna betah."
+      "paragraph_1": "Pendiri MitraLabs dan mahasiswa Teknik Informatika USU yang membangun produk digital dan konten video komersial — dari marketplace kampus KampusKITA sampai iklan travel pasar Malaysia.",
+      "paragraph_2": "Berangkat dari Dairi dan latar pesantren, saya menjalankan MitraLabs (mitralabs.id) sambil meletakkan fondasi Mafaza Group. Terbuka untuk proyek freelance web, video, dan desain."
     },
     "skills": {
       "title": "Keahlian",
@@ -31,8 +31,8 @@
     "title": "Tentang",
     "description": "Pengenalan singkat mengenai siapa saya.",
     "resume": {
-      "paragraph_1": "Mahasiswa Teknik Informatika USU yang fokus membangun produk web yang fungsional dan bersih.",
-      "paragraph_2": "Suka ngulik Next.js, UI/UX, dan hal-hal yang bikin pengguna betah. Fokus utama saya adalah membangun aplikasi yang efisien untuk memecahkan masalah bisnis yang nyata.",
+      "paragraph_1": "Pendiri MitraLabs dan mahasiswa Teknik Informatika USU yang membangun produk digital dan konten video komersial — dari marketplace kampus KampusKITA sampai iklan travel pasar Malaysia.",
+      "paragraph_2": "Berangkat dari Dairi dan latar pesantren, saya menjalankan MitraLabs (mitralabs.id) sambil meletakkan fondasi Mafaza Group. Terbuka untuk proyek freelance web, video, dan desain.",
       "paragraph_3": "Baik itu digitalisasi alur kerja manual seperti pelacakan absensi, atau membuat halaman promosi yang mulus, saya membangun dengan orientasi dampak.",
       "paragraph_4": "Salam hangat,"
     },

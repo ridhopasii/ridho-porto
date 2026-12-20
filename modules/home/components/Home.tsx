@@ -9,22 +9,19 @@ import Testimonials from "./Testimonials";
 import ContactList from "@/modules/contact/components/ContactList";
 import FeaturedProjects from "./FeaturedProjects";
 import RecentPosts from "./RecentPosts";
-import Story from "@/modules/about/components/Story";
-import PageHeading from "@/common/components/elements/PageHeading";
-import { useTranslations } from "next-intl";
+import { StatsBand, IdentityPath, OrgTimeline, VisionCTA } from "./Showcase";
 
-// Skeleton loaders
 const SectionSkeleton = () => (
   <div className="animate-pulse space-y-4">
     <div className="space-y-2">
-      <div className="h-5 w-36 rounded-lg bg-neutral-200 dark:bg-neutral-800" />
-      <div className="dark:bg-neutral-850 h-4 w-52 rounded-lg bg-neutral-100" />
+      <div className="h-7 w-44 rounded-lg bg-neutral-200 dark:bg-neutral-800" />
+      <div className="h-4 w-60 rounded-lg bg-neutral-100 dark:bg-neutral-800" />
     </div>
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-      {[1, 2, 3].map((i) => (
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {[1, 2, 3, 4].map((i) => (
         <div
           key={i}
-          className="h-40 rounded-xl bg-neutral-100 dark:bg-neutral-800"
+          className="h-56 rounded-3xl bg-neutral-100 dark:bg-neutral-800"
         />
       ))}
     </div>
@@ -35,99 +32,58 @@ interface HomeProps {
   content?: PageContentMap;
 }
 
+/* Susunan rebuild 2026-12:
+   Hero -> statistik nyata -> jalur identitas -> karya unggulan ->
+   layanan MitraLabs -> keahlian -> jejak organisasi -> kontak ->
+   testimoni (bila ada data asli) -> tulisan terbaru -> CTA visi. */
 const Home = ({ content }: HomeProps) => {
   return (
-    <div className="space-y-12 pb-24 md:pb-10">
-      {/* Hero / Introduction */}
-      <section className="mb-12">
-        <HeroSection content={content} />
-      </section>
+    <div className="space-y-16 pb-24 md:pb-12">
+      <HeroSection content={content} />
 
-      <hr className="border-neutral-100 dark:border-neutral-800/50" />
+      <StatsBand />
 
-      {/* Social Media Pill Buttons */}
-      <section className="pt-2" id="contact">
-        <ContactList />
-      </section>
+      <IdentityPath />
 
-      <hr className="border-neutral-100 dark:border-neutral-800/50" />
-
-      {/* Tech Skills */}
-      <section className="pt-2">
-        <Suspense
-          fallback={
-            <div className="animate-pulse space-y-3">
-              <div className="h-5 w-24 rounded bg-neutral-200 dark:bg-neutral-800" />
-              <div className="flex flex-wrap gap-2">
-                {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-                  <div
-                    key={i}
-                    className="h-8 w-20 rounded-full bg-neutral-100 dark:bg-neutral-800"
-                  />
-                ))}
-              </div>
-            </div>
-          }
-        >
-          <HomeSkills />
-        </Suspense>
-      </section>
-
-      <hr className="border-neutral-100 dark:border-neutral-800/50" />
-
-      {/* Services / Layanan */}
-      <section className="pt-2">
-        <Services />
-      </section>
-
-      {/* Testimonials / Testimoni (otomatis tersembunyi bila belum ada data) */}
-      <Suspense fallback={null}>
-        <section className="pt-2">
-          <Testimonials />
-        </section>
-      </Suspense>
-
-      {/* Featured Projects */}
-      <Suspense
-        fallback={
-          <div className="space-y-12">
-            <hr className="border-neutral-100 dark:border-neutral-800/50" />
-            <section className="pt-2">
-              <SectionSkeleton />
-            </section>
-          </div>
-        }
-      >
+      <Suspense fallback={<SectionSkeleton />}>
         <FeaturedProjects />
       </Suspense>
 
-      {/* Recent Blog Posts */}
+      <Services />
+
       <Suspense
         fallback={
-          <div className="space-y-12">
-            <hr className="border-neutral-100 dark:border-neutral-800/50" />
-            <section className="pt-2">
-              <div className="animate-pulse space-y-3">
-                {[1, 2, 3].map((i) => (
-                  <div
-                    key={i}
-                    className="flex gap-4 rounded-xl border border-neutral-200 p-4 dark:border-neutral-800"
-                  >
-                    <div className="h-14 w-20 flex-shrink-0 rounded-lg bg-neutral-100 dark:bg-neutral-800" />
-                    <div className="flex-1 space-y-2">
-                      <div className="h-3 w-16 rounded bg-neutral-100 dark:bg-neutral-800" />
-                      <div className="h-4 w-48 rounded bg-neutral-200 dark:bg-neutral-700" />
-                      <div className="h-3 w-full rounded bg-neutral-100 dark:bg-neutral-800" />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
+          <div className="animate-pulse space-y-3">
+            <div className="h-7 w-36 rounded bg-neutral-200 dark:bg-neutral-800" />
+            <div className="flex flex-wrap gap-2">
+              {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+                <div
+                  key={i}
+                  className="h-10 w-24 rounded-full bg-neutral-100 dark:bg-neutral-800"
+                />
+              ))}
+            </div>
           </div>
         }
       >
+        <HomeSkills />
+      </Suspense>
+
+      <OrgTimeline />
+
+      <section id="contact" className="scroll-mt-24">
+        <ContactList />
+      </section>
+
+      <Suspense fallback={null}>
+        <Testimonials />
+      </Suspense>
+
+      <Suspense fallback={<SectionSkeleton />}>
         <RecentPosts />
       </Suspense>
+
+      <VisionCTA />
     </div>
   );
 };

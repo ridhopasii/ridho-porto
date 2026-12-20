@@ -1,6 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { supabaseServer } from "@/common/libs/supabase-server";
-import { getSiteSettings } from "@/common/libs/site-settings";
+import { CURATED_PROFILE, CURATED_SOCIALS } from "@/common/constants/curated";
 import DynamicIcon from "@/common/components/DynamicIcon";
 
 // Premium vector SVG logos from SVGL.app
@@ -52,18 +51,12 @@ const svgLogoMap: Record<string, React.ReactNode> = {
 const ContactList = async () => {
   const t = await getTranslations("ContactPage");
 
-  const [{ data: socialMedia }, settings] = await Promise.all([
-    supabaseServer
-      .from("Social")
-      .select("*")
-      .eq("is_show", true)
-      .order("id", { ascending: true }),
-    getSiteSettings(),
-  ]);
-
-  // Kontak langsung dari /admin/settings (WhatsApp & Email)
-  const whatsapp = settings.contact_whatsapp?.replace(/[^0-9]/g, "");
-  const email = settings.contact_email?.trim();
+  // Tautan sosial terverifikasi dari data terkurasi. Tabel Social lama
+  // menautkan handle yang salah; WhatsApp bisnis belum dikonfirmasi Ridho
+  // sehingga sengaja tidak ditampilkan.
+  const socialMedia = CURATED_SOCIALS;
+  const whatsapp = "";
+  const email = CURATED_PROFILE.email;
   const directContacts = [
     whatsapp && {
       label: "WhatsApp",
@@ -87,7 +80,7 @@ const ContactList = async () => {
     external: boolean;
   }[];
 
-  const filteredSocialMedia = socialMedia || [];
+  const filteredSocialMedia = socialMedia.filter((media) => media.platform !== "gmail");
 
   // 1. Remove duplicate social entries by platform/title
   const seen = new Set();

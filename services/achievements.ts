@@ -29,8 +29,7 @@ export const getAchievementsData = async (params?: { category?: string; search?:
   }
 
   const { data, error } = await query;
-  if (error) throw new Error(error.message);
-  if (!data) return [];
+  if (error || !data) return [];
 
   return data.map((item) => {
     const parsedImages = parseImages(item.images);
@@ -43,7 +42,12 @@ export const getAchievementsData = async (params?: { category?: string; search?:
       type: item.category || "Penghargaan",
       category: item.category || "Penghargaan",
       url_credential: item.proofUrl || item.certificateUrl || "",
-      issue_date: item.date || item.createdAt || new Date().toISOString(),
+      // Tanggal 2023-01-01 adalah nilai default database lama (semua sertifikat
+      // bertanggal sama), bukan tanggal terbit asli — sembunyikan.
+      issue_date:
+        item.date && !String(item.date).startsWith("2023-01-01")
+          ? item.date
+          : "",
       image: item.certificateUrl || (parsedImages.length > 0 ? parsedImages[0] : "/images/achievements/placeholder.webp"),
       is_show: item.showOnHome ?? true,
       description: item.description || "",
@@ -56,8 +60,7 @@ export const getAchivementTypes = async () => {
   const supabase = createPublicClient();
   const { data, error } = await supabase.from("Award").select("category");
 
-  if (error) throw new Error(error.message);
-  if (!data) return [];
+  if (error || !data) return [];
 
   const types = data
     .map((item) => item.category)
@@ -70,8 +73,7 @@ export const getAchivementCategories = async () => {
   const supabase = createPublicClient();
   const { data, error } = await supabase.from("Award").select("category");
 
-  if (error) throw new Error(error.message);
-  if (!data) return [];
+  if (error || !data) return [];
 
   const categories = data
     .map((item) => item.category)
@@ -114,7 +116,7 @@ export const getPublicationBySlug = async (slug: string): Promise<any | null> =>
     .from("Publication")
     .select("*")
     .eq("slug", slug)
-    .single();
+    .maybeSingle();
 
   if (error || !data) return null;
 

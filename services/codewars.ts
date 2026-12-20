@@ -22,6 +22,7 @@ const CodewarsUserSchema = z.object({
 }).passthrough();
 
 export const getCodewarsData = async () => {
+  if (!user_id) return { status: 200, data: {} };
   try {
     const response = await axios.get(CODEWARS_ENDPOINT);
 

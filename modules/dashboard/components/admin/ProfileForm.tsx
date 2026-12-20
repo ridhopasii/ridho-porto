@@ -185,7 +185,7 @@ export default function ProfileForm({ initialData }: { initialData?: any }) {
               </div>
               <div className="flex flex-col gap-1.5">
                 <label className={labelClass}>Lokasi</label>
-                <input name="location" type="text" className={inputClass} defaultValue={initialData?.location || ""} placeholder="mis. Jambi, Indonesia" />
+                <input name="location" type="text" className={inputClass} defaultValue={initialData?.location || ""} placeholder="mis. Medan, Indonesia" />
               </div>
               <div className="flex flex-col gap-1.5">
                 <label className={labelClass}>Link WhatsApp</label>

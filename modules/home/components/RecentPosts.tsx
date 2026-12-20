@@ -98,7 +98,7 @@ const RecentPosts = async () => {
             <div className="flex flex-col justify-between flex-1 min-w-0">
               <div className="space-y-1">
                 {article.category && (
-                  <span className="text-[11px] font-medium text-violet-500 dark:text-violet-400 uppercase tracking-wider">
+                  <span className="text-[11px] font-medium text-forest-700 dark:text-forest-300 uppercase tracking-wider">
                     {article.category}
                   </span>
                 )}

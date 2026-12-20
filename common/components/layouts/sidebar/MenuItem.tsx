@@ -35,7 +35,7 @@ const MenuItem = ({
   const activeClasses = clsx(
     "flex items-center gap-3 py-2.5 px-4 rounded-2xl text-sm font-semibold transition-all duration-200 group w-full",
     isActiveRoute
-      ? "border border-neutral-900 dark:border-neutral-200 text-neutral-950 dark:text-neutral-50 bg-white dark:bg-neutral-950/40 shadow-sm"
+      ? "border border-forest-900/20 dark:border-white/15 text-forest-900 dark:text-forest-50 bg-forest-50 dark:bg-forest-900/60 shadow-sm"
       : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200 hover:bg-neutral-100/60 dark:hover:bg-neutral-900/40"
   );
 

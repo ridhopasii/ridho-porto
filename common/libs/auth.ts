@@ -8,34 +8,51 @@ if (!nextAuthSecret && process.env.NODE_ENV === "production") {
   throw new Error("NEXTAUTH_SECRET environment variable must be set in production");
 }
 
-export const authOptions: AuthOptions = {
-  providers: [
+// Provider OAuth hanya didaftarkan bila kredensialnya ada. Sebelumnya
+// Google/GitHub selalu didaftarkan dengan clientId kosong sehingga callback
+// gagal dengan "client_id is required" di production.
+const providers: AuthOptions["providers"] = [];
+
+if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
+  providers.push(
     GoogleProvider({
-      clientId: process.env.GOOGLE_CLIENT_ID || "",
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET || "",
+      clientId: process.env.GOOGLE_CLIENT_ID,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET,
     }),
+  );
+}
+
+if (process.env.GITHUB_ID && process.env.GITHUB_SECRET) {
+  providers.push(
     GithubProvider({
-      clientId: process.env.GITHUB_ID || "",
-      clientSecret: process.env.GITHUB_SECRET || "",
+      clientId: process.env.GITHUB_ID,
+      clientSecret: process.env.GITHUB_SECRET,
     }),
-    CredentialsProvider({
-      name: "Demo Login",
-      credentials: {
-        name: { label: "Nama (Name)", type: "text", placeholder: "Ridho Robbi Pasi" },
-        email: { label: "Email", type: "email", placeholder: "ridhorobbipasi@gmail.com" },
-      },
-      async authorize(credentials) {
-        if (credentials?.name && credentials?.email) {
-          return {
-            id: credentials.email,
-            name: credentials.name,
-            email: credentials.email,
-            image: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(credentials.name)}`,
-          };
-        }
-        return null;
+  );
+}
+
+providers.push(
+  CredentialsProvider({
+    name: "Demo Login",
+    credentials: {
+      name: { label: "Nama (Name)", type: "text", placeholder: "Ridho Robbi Pasi" },
+      email: { label: "Email", type: "email", placeholder: "ridhorobbipasi@gmail.com" },
+    },
+    async authorize(credentials) {
+      if (credentials?.name && credentials?.email) {
+        return {
+          id: credentials.email,
+          name: credentials.name,
+          email: credentials.email,
+          image: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(credentials.name)}`,
+        };
       }
-    }),
-  ],
-  secret: nextAuthSecret ?? "fallback_secret_for_development_only",
+      return null;
+    },
+  }),
+);
+
+export const authOptions: AuthOptions = {
+  providers,
+  secret: nextAuthSecret,
 };

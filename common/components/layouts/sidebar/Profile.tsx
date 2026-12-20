@@ -73,7 +73,7 @@ const Profile = () => {
                       className={clsx(
                         "text-[11px] md:text-xs font-bold uppercase tracking-[0.15em] transition-all flex items-center gap-2",
                         isActive
-                          ? "text-blue-600 dark:text-blue-400"
+                          ? "text-forest-700 dark:text-forest-300"
                           : "text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400"
                       )}
                     >

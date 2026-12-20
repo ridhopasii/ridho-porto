@@ -1,4 +1,3 @@
-import Image from "@/common/components/elements/Image";
 import { getTranslations } from "next-intl/server";
 
 import { PageContentMap, readPageContent } from "@/common/libs/page-content";
@@ -27,12 +26,6 @@ const Story = async ({ content }: StoryProps) => {
           )}
         </div>
       ))}
-      <Image
-        src="/images/signature.webp"
-        alt="signature"
-        width={100}
-        height={100}
-      />
     </section>
   );
 };

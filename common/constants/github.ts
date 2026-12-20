@@ -1,5 +1,6 @@
 export const GITHUB_ACCOUNTS = {
-  username: process.env.GITHUB_ID || "ridhopasii",
+  // GITHUB_ID adalah OAuth client id, bukan username — jangan dicampur.
+  username: process.env.GITHUB_USERNAME || "ridhopasii",
   token: process.env.GITHUB_TOKEN,
   endpoint: "/api/github",
   type: "personal",

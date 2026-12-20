@@ -1,7 +1,7 @@
 export const METADATA = {
   creator: "Ridho Robbi Pasi",
-  description: "Personal website, portfolio, blog",
-  keyword: "Software Engineer, Frontend Developer, Web Developer, Next.js, React, Portfolio, Ridho Robbi Pasi, Jambi",
+  description: "Portofolio Ridho Robbi Pasi, pendiri MitraLabs — mahasiswa Teknik Informatika USU yang membangun KampusKITA, Sujai Travel, dan Video Travel Sumatera.",
+  keyword: "Ridho Robbi Pasi, MitraLabs, Teknik Informatika USU, KampusKITA, Sujai Travel, Video Travel Sumatera, Mafaza Group, Next.js, React, Web Developer, Medan, Dairi",
   authors: {
     name: "Ridho Robbi Pasi",
     url: (process.env.DOMAIN || "https://www.ridhorobbipasi.my.id"),

@@ -16,6 +16,7 @@ const MonkeytypeUserSchema = z.object({
 }).passthrough();
 
 export const getMonkeytypeData = async () => {
+  if (!username || !api_key) return { status: 200, data: {} };
   try {
     const response = await axios.get(USER_ENDPOINT, {
       headers: {
@@ -38,7 +39,7 @@ export const getMonkeytypeData = async () => {
 
     return { status, data: parsed.data };
   } catch (error) {
-    console.error("Monkeytype API Error:", error);
+    // API eksternal tidak tersedia — dashboard menampilkan keadaan kosong.
     return { status: 500, data: {} };
   }
 };

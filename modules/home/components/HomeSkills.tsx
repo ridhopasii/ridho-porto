@@ -1,7 +1,7 @@
 import { BiCodeAlt as SkillsIcon } from "react-icons/bi";
 import { getTranslations } from "next-intl/server";
 
-import { supabaseServer } from "@/common/libs/supabase-server";
+import { CURATED_SKILLS } from "@/common/constants/curated";
 import SkillsMarquee from "./SkillsMarquee";
 
 interface Skill {
@@ -14,15 +14,9 @@ interface Skill {
 const HomeSkills = async () => {
   const t = await getTranslations("HomePage");
 
-  const { data: skills } = await supabaseServer
-    .from("Skill")
-    .select("*")
-    .eq("showOnHome", true)
-    .order("name", { ascending: true });
-
-  const stacksInArray: Skill[] = skills || [];
-
-  if (!skills || skills.length === 0) return null;
+  // Tabel Skill berisi duplikat dan entri bukan-skill (mis. "MacBook Pro"),
+  // jadi etalase memakai daftar bersih terkurasi.
+  const stacksInArray: Skill[] = CURATED_SKILLS;
 
   // Filter out duplicates (case-insensitive name check)
   const seen = new Set<string>();
@@ -38,9 +32,9 @@ const HomeSkills = async () => {
   return (
     <section className="space-y-4">
       <div>
-        <div className="flex items-center gap-2">
-          <SkillsIcon size={18} className="text-neutral-600 dark:text-neutral-400" />
-          <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-forest-900 text-primary-300 dark:bg-forest-800"><SkillsIcon size={20} /></span>
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50 sm:text-3xl">
             {t("skills.title")}
           </h2>
         </div>

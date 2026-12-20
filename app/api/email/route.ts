@@ -25,6 +25,16 @@ export const POST = async (request: Request) => {
       );
     }
 
+    if (!process.env.NODEMAILER_EMAIL || !process.env.NODEMAILER_PW) {
+      return NextResponse.json(
+        {
+          message:
+            "Formulir email belum terkonfigurasi. Silakan hubungi saya langsung lewat email ridhorobbipasi@gmail.com.",
+        },
+        { status: 503 },
+      );
+    }
+
     const profile = await getProfileData();
     const targetEmail = profile?.email || process.env.NODEMAILER_EMAIL || "";
     const ownerName = profile?.fullName || "";
@@ -36,6 +46,16 @@ export const POST = async (request: Request) => {
         pass: process.env.NODEMAILER_PW,
       },
     });
+
+    const escapeHtml = (value: string) =>
+      value
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    const safeName = escapeHtml(String(name));
+    const safeEmail = escapeHtml(String(email));
+    const safeMessage = escapeHtml(String(message));
 
     const htmlTemplate = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 32px 20px; color: #171717;">
@@ -53,7 +73,7 @@ export const POST = async (request: Request) => {
         </table>
 
         <div style="background-color: #fafafa; border: 1px solid #e5e5e5; border-radius: 8px; padding: 20px; font-size: 15px; line-height: 1.6; color: #404040;">
-          ${message}
+          ${safeMessage}
         </div>
 
         <footer style="margin-top: 32px; font-size: 12px; color: #a3a3a3; text-align: center;">
@@ -78,7 +98,7 @@ export const POST = async (request: Request) => {
   } catch (error: any) {
     console.error("Nodemailer Error:", error);
     return NextResponse.json(
-      { message: "Gagal mengirim email", error: error.message },
+      { message: "Gagal mengirim email. Silakan coba lagi atau hubungi ridhorobbipasi@gmail.com." },
       { status: 500 },
     );
   }

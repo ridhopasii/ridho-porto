@@ -11,24 +11,40 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Palet rebuild 2026-12: emerald hutan Dairi + emas kuningan
+        // di atas ivory hangat. "primary" = aksen emas matang,
+        // "forest" = hijau dalam identitas MitraLabs/Mafaza.
         primary: {
-          950: "#474100",
-          900: "#756c00",
-          800: "#A39600",
-          700: "#d1c000",
-          DEFAULT: "#fbe400",
-          500: "#ffee2e",
-          400: "#fff15c",
-          300: "#fff58a",
-          200: "#fff9b8",
-          100: "#fffde6",
-          50: "#fffef2",
+          950: "#3d2c05",
+          900: "#5c430a",
+          800: "#7a5a0e",
+          700: "#97700f",
+          DEFAULT: "#a97b12",
+          500: "#c2921f",
+          400: "#d9a441",
+          300: "#e7c46a",
+          200: "#f2dd9e",
+          100: "#faf0d2",
+          50: "#fdf9ec",
+        },
+        forest: {
+          950: "#04120c",
+          900: "#07231a",
+          800: "#0a3527",
+          700: "#0d4a36",
+          DEFAULT: "#0f5c44",
+          500: "#14755a",
+          400: "#1f9273",
+          300: "#4db394",
+          200: "#93d3bc",
+          100: "#d3eee2",
+          50: "#eef8f3",
         },
         dark: {
-          DEFAULT: "#121212",
+          DEFAULT: "#0a100d",
         },
         light: {
-          DEFAULT: "#fafafa",
+          DEFAULT: "#faf6ee",
         },
         neutral: {
           DEFAULT: "#d4d4d4",
@@ -87,6 +103,10 @@ const config: Config = {
           "surface-container-low": "#f2f3ff",
         }
       },
+      fontFamily: {
+        display: ["var(--font-fraunces)", "Georgia", "serif"],
+        sans: ["var(--font-plus-jakarta-sans)", "system-ui", "sans-serif"],
+      },
       spacing: {
         "admin-sidebar": "256px",
         "admin-sm": "8px",
@@ -111,6 +131,18 @@ const config: Config = {
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
       keyframes: {
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-10px)" },
+        },
+        fadeUp: {
+          "0%": { opacity: "0", transform: "translateY(24px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        marquee: {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
         shine: {
           "0%": { "background-position": "100%" },
           "100%": { "background-position": "-100%" },
@@ -154,6 +186,9 @@ const config: Config = {
       },
       animation: {
         shine: "shine 5s linear infinite",
+        float: "float 7s ease-in-out infinite",
+        "fade-up": "fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both",
+        marquee: "marquee 32s linear infinite",
         gradient: "gradient 8s linear infinite",
         "glitch-after":
           "glitch var(--after-duration) infinite linear alternate-reverse",

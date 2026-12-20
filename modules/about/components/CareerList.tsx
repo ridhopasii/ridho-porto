@@ -4,7 +4,7 @@ import { HiOutlineBriefcase as CareerIcon } from "react-icons/hi";
 import SectionHeading from "@/common/components/elements/SectionHeading";
 import SectionSubHeading from "@/common/components/elements/SectionSubHeading";
 import { PageContentMap, readPageContent } from "@/common/libs/page-content";
-import { supabaseServer } from "@/common/libs/supabase-server";
+import { CURATED_CAREERS } from "@/common/constants/curated";
 
 import CareerCard from "./CareerCard";
 
@@ -15,13 +15,10 @@ interface CareerListProps {
 const CareerList = async ({ content }: CareerListProps) => {
   const t = await getTranslations("AboutPage.career");
 
-  const { data: careers } = await supabaseServer
-    .from("Experience")
-    .select("*")
-    .eq("showOnHome", true)
-    .order("start_date", { ascending: false });
-
-  const filteredCareers = careers || [];
+  // Tabel Experience di Supabase masih berisi karier template orang lain
+  // (Parto.id/HIMASI UNJA/Bangkit/Amanah), jadi daftar publik memakai data
+  // terkurasi sampai tabel itu dibersihkan di dashboard Supabase.
+  const filteredCareers = CURATED_CAREERS;
   const title = readPageContent(content, "career.title", t("title"));
   const subTitle = readPageContent(content, "career.sub_title", t("sub_title"));
   const emptyText = readPageContent(content, "no_data", "No data available.");
@@ -38,7 +35,7 @@ const CareerList = async ({ content }: CareerListProps) => {
       {filteredCareers.length > 0 ? (
         <div className="grid grid-cols-1 gap-4">
           {filteredCareers.map((career, index) => (
-            <CareerCard key={index} indexCareer={index} logo={career.logoUrl || career.logo_url} {...career} />
+            <CareerCard key={index} indexCareer={index} {...career} />
           ))}
         </div>
       ) : (

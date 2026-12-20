@@ -4,7 +4,7 @@ import { BsBuildings as OrganizationIcon } from "react-icons/bs";
 import SectionHeading from "@/common/components/elements/SectionHeading";
 import SectionSubHeading from "@/common/components/elements/SectionSubHeading";
 import { PageContentMap, readPageContent } from "@/common/libs/page-content";
-import { supabaseServer } from "@/common/libs/supabase-server";
+import { CURATED_ORGANIZATIONS } from "@/common/constants/curated";
 
 import { OrganizationProps } from "@/common/types/organization";
 
@@ -17,15 +17,9 @@ interface OrganizationListProps {
 const OrganizationList = async ({ content }: OrganizationListProps) => {
   const t = await getTranslations("AboutPage");
 
-  const { data: organizations } = await supabaseServer
-    .from("Organization")
-    .select(
-      "name, role, period, description, website, logoUrl, proofUrl, slug, order, showOnHome, images",
-    )
-    .eq("showOnHome", true)
-    .order("order", { ascending: true });
-
-  const filteredOrganizations = (organizations || []) as OrganizationProps[];
+  // Organisasi publik memakai data terkurasi (KAMMI Merah Putih Ketua
+  // Divisi PSDM, bukan "KAMMI Nusantara Member" dari data lama).
+  const filteredOrganizations = CURATED_ORGANIZATIONS as OrganizationProps[];
   const title = readPageContent(
     content,
     "organization.title",
