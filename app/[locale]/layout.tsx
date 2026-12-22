@@ -1,3 +1,4 @@
+import { METADATA, pageMetadata } from "@/common/constants/metadata";
 import NextTopLoader from "nextjs-toploader";
 import Script from "next/script";
 
@@ -12,7 +13,6 @@ import "../globals.css";
 import Layouts from "@/common/components/layouts";
 import ThemeProviderContext from "@/common/stores/theme";
 import NextAuthProvider from "@/common/providers/NextAuthProvider";
-import { METADATA } from "@/common/constants/metadata";
 import { getSiteSettings, readSetting } from "@/common/libs/site-settings";
 import { plusJakartaSans, fraunces } from "@/common/styles/fonts";
 import SkeletonThemeProvider from "@/common/providers/SkeletonThemeProvider";
@@ -27,7 +27,8 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
   // Judul & deskripsi dapat diatur dari /admin/settings (fallback ke konstanta).
   const settings = await getSiteSettings();
   const siteTitle = readSetting(settings, "site_title", METADATA.creator);
@@ -41,7 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
   metadataBase: new URL(
     process.env.NODE_ENV === "development"
       ? "http://localhost:3000"
-      : process.env.DOMAIN || "https://www.ridhorobbipasi.my.id",
+      : METADATA.authors.url,
   ),
   title: {
     default: siteTitle,
@@ -55,11 +56,8 @@ export async function generateMetadata(): Promise<Metadata> {
     url: METADATA.openGraph.url,
   },
   openGraph: {
-    images: METADATA.openGraph.image,
-    url: METADATA.openGraph.url,
+    ...pageMetadata(locale).openGraph,
     siteName: siteTitle,
-    locale: METADATA.openGraph.locale,
-    type: "website",
   },
   twitter: {
     card: "summary_large_image",

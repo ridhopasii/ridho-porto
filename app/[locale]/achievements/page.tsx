@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/common/constants/metadata";
 export const revalidate = 60;
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -5,7 +6,6 @@ import { getTranslations } from "next-intl/server";
 import Container from "@/common/components/elements/Container";
 import PageHeading from "@/common/components/elements/PageHeading";
 import Achievements from "@/modules/achievements";
-import { METADATA } from "@/common/constants/metadata";
 import { Suspense } from "react";
 import {
   getAchievementsData,
@@ -25,12 +25,10 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "AchievementsPage" });
 
   return {
-    title: `${t("title")} ${METADATA.exTitle}`,
+    ...pageMetadata(locale, "/achievements"),
+    title: t("title"),
     description: t("description"),
     keywords: "software engineer achievements, certificates, ridho robbi pasi",
-    alternates: {
-      canonical: `${(process.env.DOMAIN || "https://ridhorobbipasi.my.id")}/${locale}/achievements`,
-    },
   };
 }
 

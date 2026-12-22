@@ -1,9 +1,9 @@
+import { METADATA, pageMetadata } from "@/common/constants/metadata";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import Container from "@/common/components/elements/Container";
 import PublicationDetail from "@/modules/blog/components/PublicationDetail";
-import { METADATA } from "@/common/constants/metadata";
 import { getPublicationBySlug } from "@/services/achievements";
 
 interface PublicationDetailPageProps {
@@ -14,29 +14,26 @@ export const generateMetadata = async ({
   params,
 }: PublicationDetailPageProps): Promise<Metadata> => {
   const { slug, locale } = await params;
+  const seo = pageMetadata(locale, `/blog/publikasi/${encodeURIComponent(slug)}`);
   const publication = await getPublicationBySlug(slug);
 
   if (!publication || (publication.showOnHome === false)) {
     return {
-      title: `Publication Not Found ${METADATA.exTitle}`,
+      title: `Publication Not Found`,
     };
   }
 
   return {
-    title: `${publication.title} ${METADATA.exTitle}`,
+    title: publication.title,
     description: publication.description || publication.title,
+    alternates: seo.alternates,
     openGraph: {
+      ...seo.openGraph,
       images: publication.imageUrl ? [publication.imageUrl] : [],
-      url: `${METADATA.openGraph.url}/blog/publikasi/${publication.slug}`,
-      siteName: METADATA.openGraph.siteName,
-      locale: locale === "id" ? "id_ID" : "en_US",
       type: "article",
       authors: [METADATA.creator],
     },
     keywords: `${publication.title}, ${publication.tags}`,
-    alternates: {
-      canonical: `${(process.env.DOMAIN || "https://ridhorobbipasi.my.id")}/${locale}/blog/publikasi/${slug}`,
-    },
   };
 };
 

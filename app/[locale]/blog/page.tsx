@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/common/constants/metadata";
 export const dynamic = "force-dynamic";
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -5,7 +6,6 @@ import { getTranslations } from "next-intl/server";
 import Container from "@/common/components/elements/Container";
 import PageHeading from "@/common/components/elements/PageHeading";
 import BlogList from "@/modules/blog/components/BlogList";
-import { METADATA } from "@/common/constants/metadata";
 import { getArticlesData } from "@/services/blog";
 import { getPublicationsData } from "@/services/achievements";
 
@@ -20,12 +20,10 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "BlogPage" });
 
   return {
-    title: `${t("title")} ${METADATA.exTitle}`,
+    ...pageMetadata(locale, "/blog"),
+    title: t("title"),
     description: t("description"),
     keywords: "ridho robbi pasi blog, programming tutorial, web development, informatics engineer USU",
-    alternates: {
-      canonical: `${(process.env.DOMAIN || "https://ridhorobbipasi.my.id")}/${locale}/blog`,
-    },
   };
 }
 

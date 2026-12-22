@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/common/constants/metadata";
 import { Suspense } from "react";
 import Achievements from "@/modules/achievements";
 import {
@@ -31,4 +32,9 @@ export default async function PencapaianPage({ searchParams }: PageProps) {
       />
     </Suspense>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return pageMetadata(locale, "/pencapaian");
 }

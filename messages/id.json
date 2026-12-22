@@ -1,4 +1,10 @@
 {
+  "Sidebar": {
+    "apps": "Aplikasi",
+    "appearance": "Tampilan & bahasa",
+    "darkMode": "Mode gelap",
+    "language": "Bahasa"
+  },
   "HomePage": {
     "intro": "Halo, saya Ridho Robbi Pasi",
     "location": "Berdomisili di Medan, Sumatera Utara, Indonesia 🇮🇩",

@@ -1,7 +1,7 @@
+import { pageMetadata } from "@/common/constants/metadata";
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-import { METADATA } from "@/common/constants/metadata";
 import AdminOverview from "@/modules/dashboard/components/admin/AdminOverview";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -12,9 +12,9 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "DashboardPage" });
   return {
-    title: `Admin Overview - ${t("title")} ${METADATA.exTitle}`,
+    ...pageMetadata(locale, "/admin"),
+    title: `Admin Overview - ${t("title")}`,
     description: t("description"),
-    alternates: { canonical: `${(process.env.DOMAIN || "https://ridhorobbipasi.my.id")}/${locale}/admin` },
   };
 }
 

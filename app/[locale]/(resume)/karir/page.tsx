@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/common/constants/metadata";
 import { getPageContent } from "@/common/libs/page-content";
 import CareerList from "@/modules/about/components/CareerList";
 import { Suspense } from "react";
@@ -15,4 +16,9 @@ export default async function KarirPage({
       <CareerList content={content} />
     </Suspense>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return pageMetadata(locale, "/karir");
 }

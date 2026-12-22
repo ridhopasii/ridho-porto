@@ -1,7 +1,7 @@
+import { pageMetadata } from "@/common/constants/metadata";
 import { Metadata } from "next";
 import Container from "@/common/components/elements/Container";
 import PageHeading from "@/common/components/elements/PageHeading";
-import { METADATA } from "@/common/constants/metadata";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -10,12 +10,10 @@ export async function generateMetadata({
 }: Props): Promise<Metadata> {
   const { locale } = await params;
   return {
-    title: `Terms of Service ${METADATA.exTitle}`,
+    ...pageMetadata(locale, "/legal/terms-of-service"),
+    title: `Terms of Service`,
     description: "Terms of Service for Ridho Robbi Pasi's Portfolio App regarding TikTok API usage",
     keywords: "portfolio frontend developer, terms of service, tiktok api",
-    alternates: {
-      canonical: `${(process.env.DOMAIN || "https://ridhorobbipasi.my.id")}/${locale}/legal/terms-of-service`,
-    },
   };
 }
 

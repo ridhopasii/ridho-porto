@@ -1,12 +1,17 @@
+import { pageMetadata } from "@/common/constants/metadata";
 import { Metadata } from "next";
 import Container from "@/common/components/elements/Container";
 import PageHeading from "@/common/components/elements/PageHeading";
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: "Terms of Service",
   description: "Terms of Service for Ridho Robbi Pasi Portfolio",
 };
 
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return { ...metadata, ...pageMetadata(locale, "/terms") };
+}
 export default function TermsPage() {
   return (
     <Container>

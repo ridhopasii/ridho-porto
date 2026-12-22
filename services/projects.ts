@@ -1,6 +1,15 @@
 import { CURATED_PROJECTS, containsTemplateMarker } from "@/common/constants/curated";
 import { createPublicClient } from "@/common/utils/serverPublic";
 
+function logProjectError(operation: string, error: unknown) {
+  const detail = error as { message?: string; code?: string } | null;
+  console.error("Supabase Project", {
+    operation,
+    message: detail?.message ?? String(error),
+    code: detail?.code,
+  });
+}
+
 // Tabel Project di Supabase saat ini tidak terbaca oleh anon key
 // (mengembalikan [] — kosong atau terblokir RLS), sehingga halaman proyek
 // kosong dan slug melempar "Cannot coerce the result to a single JSON
@@ -26,10 +35,12 @@ export const getProjectsData = async () => {
   try {
     const supabase = createPublicClient();
     const { data, error } = await supabase.from("Project").select();
-    if (!error && Array.isArray(data)) {
+    if (error) logProjectError("getProjectsData", error);
+    else if (Array.isArray(data)) {
       dbProjects = data.map(mapRow).filter((p) => !containsTemplateMarker(p));
     }
-  } catch {
+  } catch (error) {
+    logProjectError("getProjectsData", error);
     dbProjects = [];
   }
 
@@ -52,10 +63,12 @@ export const getProjectsDataBySlug = async (slug: string) => {
       .select()
       .eq("slug", slug)
       .maybeSingle();
-    if (!error && data && !containsTemplateMarker(data)) {
+    if (error) logProjectError("getProjectsDataBySlug", error);
+    else if (data && !containsTemplateMarker(data)) {
       return { ...(curated || {}), ...mapRow(data) };
     }
-  } catch {
+  } catch (error) {
+    logProjectError("getProjectsDataBySlug", error);
     // jatuh ke data terkurasi di bawah
   }
   return curated || null;

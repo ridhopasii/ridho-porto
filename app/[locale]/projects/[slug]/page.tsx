@@ -1,3 +1,4 @@
+import { METADATA, pageMetadata } from "@/common/constants/metadata";
 import { Metadata } from "next";
 
 import BackButton from "@/common/components/elements/BackButton";
@@ -5,7 +6,6 @@ import Container from "@/common/components/elements/Container";
 import PageHeading from "@/common/components/elements/PageHeading";
 import ProjectDetail from "@/modules/projects/components/ProjectDetail";
 import { ProjectItem } from "@/common/types/projects";
-import { METADATA } from "@/common/constants/metadata";
 import { loadMdxFiles } from "@/common/libs/mdx";
 import { getProjectsDataBySlug } from "@/services/projects";
 
@@ -25,23 +25,20 @@ export const generateMetadata = async ({
   params,
 }: ProjectDetailPageProps): Promise<Metadata> => {
   const { slug, locale } = await params;
+  const seo = pageMetadata(locale, `/projects/${encodeURIComponent(slug)}`);
   const project = await getProjectDetail(slug);
 
   return {
-    title: `${project.title} ${METADATA.exTitle}`,
+    title: project.title,
     description: project.description,
+    alternates: seo.alternates,
     openGraph: {
+      ...seo.openGraph,
       images: project.image,
-      url: `${METADATA.openGraph.url}/${project.slug}`,
-      siteName: METADATA.openGraph.siteName,
-      locale: locale === "id" ? "id_ID" : "en_US",
       type: "article",
       authors: [METADATA.creator],
     },
     keywords: project.title,
-    alternates: {
-      canonical: `${(process.env.DOMAIN || "https://ridhorobbipasi.my.id")}/${locale}/projects/${slug}`,
-    },
   };
 };
 

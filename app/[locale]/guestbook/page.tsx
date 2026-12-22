@@ -1,8 +1,8 @@
+import { pageMetadata } from "@/common/constants/metadata";
 import Container from "@/common/components/elements/Container";
 import PageHeading from "@/common/components/elements/PageHeading";
 import Guestbook from "@/modules/guestbook/components/Guestbook";
 import { supabaseServer } from "@/common/libs/supabase-server";
-import { METADATA } from "@/common/constants/metadata";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -10,7 +10,8 @@ export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   const title = locale === "id" ? "Chat Live" : "Live Chat";
   return {
-    title: `${title} ${METADATA.exTitle}`,
+    ...pageMetadata(locale, "/guestbook"),
+    title: title,
   };
 }
 

@@ -1,7 +1,7 @@
+import { pageMetadata } from "@/common/constants/metadata";
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-import { METADATA } from "@/common/constants/metadata";
 import ProfileForm from "@/modules/dashboard/components/admin/ProfileForm";
 import { getProfileData } from "@/services/profile";
 
@@ -13,9 +13,9 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "DashboardPage" });
   return {
-    title: `Profile Management - ${t("title")} ${METADATA.exTitle}`,
+    ...pageMetadata(locale, "/admin/profile"),
+    title: `Profile Management - ${t("title")}`,
     description: "Manage your digital identity and profile settings.",
-    alternates: { canonical: `${(process.env.DOMAIN || "https://ridhorobbipasi.my.id")}/${locale}/admin/profile` },
   };
 }
 

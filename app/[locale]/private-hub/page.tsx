@@ -1,10 +1,10 @@
+import { pageMetadata } from "@/common/constants/metadata";
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { createClient } from "@supabase/supabase-js";
 
 import Container from "@/common/components/elements/Container";
 import PageHeading from "@/common/components/elements/PageHeading";
-import { METADATA } from "@/common/constants/metadata";
 import { checkPrivateDashboardAuth } from "@/common/libs/privateDashboardAuth";
 import Dashboard from "@/modules/dashboard/components/Dashboard";
 import PrivateDashboardGate from "@/modules/dashboard/components/PrivateDashboardGate";
@@ -16,9 +16,9 @@ export async function generateMetadata({
 }: Props): Promise<Metadata> {
   const { locale } = await params;
   return {
-    title: `Private Hub ${METADATA.exTitle}`,
+    ...pageMetadata(locale, "/private-hub"),
+    title: `Private Hub`,
     description: "Personal private dashboard for productivity and finances.",
-    alternates: { canonical: `${(process.env.DOMAIN || "https://ridhorobbipasi.my.id")}/${locale}/private-hub` },
   };
 }
 

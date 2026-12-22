@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/common/constants/metadata";
 export const revalidate = 60;
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -5,7 +6,6 @@ import { getTranslations } from "next-intl/server";
 import Container from "@/common/components/elements/Container";
 import PageHeading from "@/common/components/elements/PageHeading";
 import Projects from "@/modules/projects";
-import { METADATA } from "@/common/constants/metadata";
 import { getProjectsData } from "@/services/projects";
 
 interface ProjectsPageProps {
@@ -19,12 +19,10 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "ProjectsPage" });
 
   return {
-    title: `${t("title")} ${METADATA.exTitle}`,
+    ...pageMetadata(locale, "/projects"),
+    title: t("title"),
     description: t("description"),
     keywords: "portfolio frontend developer, software engineer jambi",
-    alternates: {
-      canonical: `${(process.env.DOMAIN || "https://ridhorobbipasi.my.id")}/${locale}/projects`,
-    },
   };
 }
 

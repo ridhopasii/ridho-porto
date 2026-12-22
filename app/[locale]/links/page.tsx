@@ -1,6 +1,6 @@
+import { pageMetadata } from "@/common/constants/metadata";
 import { getProfileData } from "@/services/profile";
 import { CURATED_LINKS, CURATED_PROFILE } from "@/common/constants/curated";
-import { METADATA } from "@/common/constants/metadata";
 import LinksClient from "./LinksClient";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -10,11 +10,9 @@ export async function generateMetadata({
 }: Props) {
   const { locale } = await params;
   return {
-    title: `Links ${METADATA.exTitle}`,
+    ...pageMetadata(locale, "/links"),
+    title: `Links`,
     description: "Kumpulan tautan sosial media dan portofolio saya.",
-    alternates: {
-      canonical: `${(process.env.DOMAIN || "https://ridhorobbipasi.my.id")}/${locale}/links`,
-    },
   };
 }
 

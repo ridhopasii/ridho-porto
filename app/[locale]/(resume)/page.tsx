@@ -1,3 +1,4 @@
+import { METADATA, pageMetadata } from "@/common/constants/metadata";
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
@@ -6,7 +7,6 @@ export const dynamic = "force-dynamic";
 
 import { getPageContent, readPageContent } from "@/common/libs/page-content";
 import Home from "@/modules/home";
-import { METADATA } from "@/common/constants/metadata";
 
 interface HomePageProps {
   params: Promise<{ locale: string }>;
@@ -16,6 +16,7 @@ export async function generateMetadata({
   params,
 }: HomePageProps): Promise<Metadata> {
   const { locale } = await params;
+  const seo = pageMetadata(locale);
   const t = await getTranslations({ locale, namespace: "HomePage" });
   const content = await getPageContent("home", locale);
 
@@ -26,19 +27,15 @@ export async function generateMetadata({
       "resume.paragraph_1",
       t("resume.paragraph_1"),
     ),
-    alternates: {
-      canonical: `${(process.env.DOMAIN || "https://ridhorobbipasi.my.id")}/${locale}`,
-    },
+    alternates: seo.alternates,
     openGraph: {
+      ...seo.openGraph,
       title: `${METADATA.creator} | Personal Website`,
       description: readPageContent(
         content,
         "resume.paragraph_1",
         t("resume.paragraph_1"),
       ),
-      url: `${(process.env.DOMAIN || "https://ridhorobbipasi.my.id")}/${locale}`,
-      siteName: METADATA.openGraph.siteName,
-      locale: locale === "id" ? "id_ID" : "en_US",
       type: "website",
     },
   };

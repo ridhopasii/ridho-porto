@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import React from "react";
 
 import { MENU_ITEMS } from "@/common/constants/menu";
@@ -10,6 +11,7 @@ import ThemeToggle from "./ThemeToggle";
 import IntlToggle from "./IntlToggle";
 
 export default function Sidebar() {
+  const t = useTranslations("Sidebar");
   const filteredMenu = MENU_ITEMS?.filter((item) => item?.isShow);
   
   // Categorize navigation lists beautifully matching the screenshot
@@ -35,14 +37,14 @@ export default function Sidebar() {
           {/* Application Group */}
           {appNav.length > 0 && (
             <div className="space-y-2 pt-2 border-t border-neutral-100 dark:border-neutral-900">
-              <Menu title="Aplikasi" list={appNav} />
+              <Menu title={t("apps")} list={appNav} />
             </div>
           )}
           
           {/* Theming & Language Group at the bottom */}
           <div className="space-y-4 pt-4 border-t border-neutral-100 dark:border-neutral-900">
             <div className="space-y-2">
-              <div className="mb-2 ml-2 text-xs text-neutral-500 dark:text-neutral-400">Tampilan & bahasa</div>
+              <div className="mb-2 ml-2 text-xs text-neutral-500 dark:text-neutral-400">{t("appearance")}</div>
               
               {/* Premium Dark Mode Switch */}
               <div className="flex h-10 items-center justify-between rounded-lg px-3 text-neutral-700 transition-colors hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800">
@@ -52,7 +54,7 @@ export default function Sidebar() {
                       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
                   </span>
-                  <span className="text-sm">Mode gelap</span>
+                  <span className="text-sm">{t("darkMode")}</span>
                 </div>
                 <ThemeToggle />
               </div>
@@ -67,7 +69,7 @@ export default function Sidebar() {
                       <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
                     </svg>
                   </span>
-                  <span className="text-sm">Bahasa</span>
+                  <span className="text-sm">{t("language")}</span>
                 </div>
                 <IntlToggle />
               </div>

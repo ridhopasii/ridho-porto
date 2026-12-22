@@ -1,14 +1,15 @@
+import { pageMetadata } from "@/common/constants/metadata";
 import { notFound } from "next/navigation";
 import { supabaseServer } from "@/common/libs/supabase-server";
 import AchievementDetail from "@/modules/resume/components/AchievementDetail";
 import DetailHeader from "@/modules/resume/components/DetailHeader";
 import { Metadata } from "next";
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
+export async function generateMetadata({ params }: { params: Promise<{ slug: string; locale: string }> }): Promise<Metadata> {
+  const { slug, locale } = await params;
   const { data } = await supabaseServer.from("Award").select("title").eq("slug", slug).maybeSingle();
-  if (!data) return { title: "Achievement Not Found" };
-  return { title: `${data.title} | Resume` };
+  if (!data) return { ...pageMetadata(locale, `/pencapaian/${encodeURIComponent(slug)}`), title: "Achievement Not Found" };
+  return { ...pageMetadata(locale, `/pencapaian/${encodeURIComponent(slug)}`), title: `${data.title} | Resume` };
 }
 
 export default async function AchievementSlugPage({ params }: { params: Promise<{ slug: string }> }) {

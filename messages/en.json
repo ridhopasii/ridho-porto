@@ -1,4 +1,10 @@
 {
+  "Sidebar": {
+    "apps": "Apps",
+    "appearance": "Appearance & language",
+    "darkMode": "Dark mode",
+    "language": "Language"
+  },
   "HomePage": {
     "intro": "Hi, I'm Ridho Robbi Pasi",
     "location": "Based in Medan, North Sumatra, Indonesia 🇮🇩",
